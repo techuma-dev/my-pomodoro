@@ -24,7 +24,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
 
         let startAction = UNNotificationAction(
             identifier: Self.startNextPhaseAction,
-            title: "Start Next Phase",
+            title: "次のフェーズを開始",
             options: .foreground
         )
         let category = UNNotificationCategory(
@@ -40,11 +40,11 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         let content = UNMutableNotificationContent()
         switch phase {
         case .focus:
-            content.title = "Focus Complete! 🎉"
-            content.body = "Great work! Time for a break."
+            content.title = "お疲れさまでした 🎉"
+            content.body = "一息つきましょう。"
         case .break:
-            content.title = "Break's Over! 💪"
-            content.body = "Ready to focus again?"
+            content.title = "休憩終了 💪"
+            content.body = "さあ、また集中しましょう！"
         }
         content.sound = .default
         content.categoryIdentifier = Self.categoryIdentifier

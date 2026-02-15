@@ -17,13 +17,8 @@ struct PomodoroTimerApp: App {
                     }
                 }
         } label: {
-            let image = timerManager.currentPhase == .focus
-                ? "brain.head.profile" : "cup.and.saucer"
-            if timerManager.isRunning || timerManager.remainingSeconds != timerManager.totalSeconds {
-                Label(timerManager.displayTime, systemImage: image)
-            } else {
-                Image(systemName: "timer")
-            }
+            Image(systemName: timerManager.currentPhase.systemImage)
+            Text(timerManager.menuBarTitle)
         }
         .menuBarExtraStyle(.window)
     }

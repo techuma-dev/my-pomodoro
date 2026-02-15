@@ -9,6 +9,7 @@ final class TimerManager {
     var breakDuration: Double = 5
     var remainingSeconds: Int = 25 * 60
     var isRunning: Bool = false
+    var isCompleted: Bool = false
     var currentPhase: TimerPhase = .focus
 
     private var timer: Timer?
@@ -33,14 +34,12 @@ final class TimerManager {
     }
 
     var menuBarTitle: String {
-        if isRunning || remainingSeconds != totalSeconds {
-            return displayTime
-        }
-        return ""
+        return displayTime
     }
 
     func start() {
         isRunning = true
+        isCompleted = false
         endDate = Date().addingTimeInterval(TimeInterval(remainingSeconds))
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
@@ -59,12 +58,19 @@ final class TimerManager {
 
     func reset() {
         pause()
+        isCompleted = false
+        remainingSeconds = totalSeconds
+    }
+
+    func switchToPhase(_ phase: TimerPhase) {
+        pause()
+        isCompleted = false
+        currentPhase = phase
         remainingSeconds = totalSeconds
     }
 
     func switchPhase() {
-        currentPhase = currentPhase.next
-        remainingSeconds = totalSeconds
+        switchToPhase(currentPhase.next)
     }
 
     func startNextPhase() {
@@ -83,6 +89,7 @@ final class TimerManager {
         let remaining = Int(ceil(endDate.timeIntervalSinceNow))
         if remaining <= 0 {
             remainingSeconds = 0
+            isCompleted = true
             pause()
             NotificationManager.shared.sendCompletionNotification(for: currentPhase)
         } else {

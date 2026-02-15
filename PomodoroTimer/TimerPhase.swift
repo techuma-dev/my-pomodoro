@@ -6,8 +6,15 @@ enum TimerPhase: String, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .focus: return "Focus Time"
-        case .break: return "Break Time"
+        case .focus: return "集中"
+        case .break: return "休憩"
+        }
+    }
+
+    var switchConfirmMessage: String {
+        switch self {
+        case .focus: return "休憩モードに切り替えますか？\nタイマーはリセットされます。"
+        case .break: return "集中モードに切り替えますか？\nタイマーはリセットされます。"
         }
     }
 
